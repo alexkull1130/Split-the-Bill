@@ -1,0 +1,35 @@
+<% provide(:title, 'Users') %>
+<%= stylesheet_link_tag 'users' %>
+
+<% if @users.any? %>
+  <table class="mytable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Created</th>
+        <th>Updated</th>
+        <th>View</th>
+        <th>Edit</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.id %></td>
+          <td><%= user.name %></td>
+          <td><%= user.created_at.strftime("%B %d, %Y") %></td>
+          <td><%= user.updated_at.strftime("%B %d, %Y") %></td>
+          <td><%= link_to "View", user_path(user) %></td>
+          <td><%= link_to "Edit", edit_user_path(user) %></td>
+          <td><%= button_to "Delete", user_path(user), method: :delete %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No users have been created yet.</p>
+<% end %>
+

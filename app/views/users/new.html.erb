@@ -1,0 +1,36 @@
+<% provide(:title, 'Sign Up') %>
+<%= stylesheet_link_tag 'users' %>
+
+<%= form_with(model: @user, html: { class: "form-style" }) do |form| %>
+  <fieldset class="form-fieldset">
+    <legend class="form-legend">Create Account</legend>
+
+    <% if @user.errors.any? %>
+      <div style="color: red;">
+        <ul>
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :name, "Username" %>
+      <%= form.text_field :name, required: true, minlength: 3, maxlength: 30 %>
+    </div>
+
+    <div>
+      <%= form.label :password %>
+      <%= form.password_field :password, required: true, minlength: 6, maxlength: 20 %>
+    </div>
+
+    <div>
+      <%= form.label :password_confirmation, "Confirm Password" %>
+      <%= form.password_field :password_confirmation, required: true, minlength: 6, maxlength: 20 %>
+    </div>
+
+    <%= form.submit "Sign Up" %>
+  </fieldset>
+<% end %>
+

@@ -1,0 +1,49 @@
+<% provide(:title, 'Admin') %>
+
+<h1>Admin Dashboard</h1>
+
+<h2>Users</h2>
+<table class="mytable">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Admin</th>
+      <th>Created</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.id %></td>
+        <td><%= user.name %></td>
+        <td><%= user.admin? ? "Yes" : "No" %></td>
+        <td><%= user.created_at.strftime("%B %d, %Y") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Trips</h2>
+<table class="mytable">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Participants</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @trips.each do |trip| %>
+      <tr>
+        <td><%= trip.id %></td>
+        <td><%= link_to trip.name, trip_path(trip) %></td>
+        <td><%= trip.users.map(&:name).join(", ") %></td>
+        <td><%= trip.start_date.strftime("%B %d, %Y") %></td>
+        <td><%= trip.end_date.strftime("%B %d, %Y") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

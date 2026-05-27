@@ -1,0 +1,23 @@
+<% provide(:title, 'User Info') %>
+<%= stylesheet_link_tag 'users' %>
+
+<table class="mytable">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>Created</th>
+      <th>Updated</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td><%= @user.id %></td>
+      <td><%= @user.name %></td>
+      <td><%= @user.created_at.strftime("%B %d, %Y") %></td>
+      <td><%= @user.updated_at.strftime("%B %d, %Y") %></td>
+    </tr>
+  </tbody>
+</table>
+

@@ -1,0 +1,32 @@
+<% provide(:title, 'Expenses') %>
+<%= stylesheet_link_tag 'trips' %>
+
+<%= link_to "Back to all trips", "/trips" %>
+<%= link_to "Back to Trip", "/trips/#{@trip.id}" %>
+<%= link_to "Add Expense", "/trips/#{@trip.id}/expenses/new" %>
+<h1>Expenses for <%= @trip.name %></h1>
+
+<table class="mytable">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Description</th>
+      <th>Amount</th>
+      <th>Date</th>
+      <th>Paid By</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @expenses.each do |expense| %>
+      <tr>
+        <td><%= expense.id %></td>
+        <td><%= expense.description %></td>
+        <td>$<%= expense.amount.to_f.round(2) %></td>
+        <td><%= expense.date.strftime("%B %d, %Y") %></td>
+        <td><%= expense.user.name %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+

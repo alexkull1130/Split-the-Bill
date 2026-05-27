@@ -1,0 +1,34 @@
+<% provide(:title, 'All Trips') %>
+<%= stylesheet_link_tag 'trips' %>
+
+<%= link_to "New Trip", new_trip_path %>
+<table class="mytable">
+  <thead>
+  <tr>
+    <th>#</th>
+    <th>Name</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Duration</th>
+    <th>Participants</th>
+    <th>Created</th>
+    <th>Updated</th>
+    <th>Expenses</th>
+  </tr>
+    </thead>
+    <tbody>
+    <% @trips.each do |trip| %>
+        <tr>
+        <td><%= trip.id %></td>
+        <td><%= link_to trip.name, trip_path(trip) %></td>
+        <td><%= trip.start_date.strftime("%B %d, %Y") %></td>
+        <td><%= trip.end_date.strftime("%B %d, %Y") %></td>
+        <td><%= (trip.end_date - trip.start_date).to_i %> days</td>
+        <td><%= trip.users.map(&:name).join(", ") %></td>
+        <td><%= trip.created_at %></td>
+        <td><%= trip.updated_at %></td>
+        <td><%= link_to "View Expenses", trip_expenses_path(trip) %></td>
+        </tr>
+    <% end %>
+    </tbody>
+</table>

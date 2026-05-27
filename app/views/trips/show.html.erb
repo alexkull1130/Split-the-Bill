@@ -1,0 +1,78 @@
+<% provide(:title, 'Trip Info') %>
+<%= stylesheet_link_tag 'trips' %>
+
+<table class="mytable">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Duration</th>
+      <th>Participants</th>
+      <th>Created</th>
+      <th>Updated</th>
+      <th>Expenses</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><%= @trip.id %></td>
+      <td><%= link_to @trip.name, trip_path(@trip) %></td>
+      <td><%= @trip.start_date.strftime("%B %d, %Y") %></td>
+      <td><%= @trip.end_date.strftime("%B %d, %Y") %></td>
+      <td><%= (@trip.end_date - @trip.start_date).to_i %> days</td>
+      <td><%= @trip.users.map(&:name).join(", ") %></td>
+      <td><%= @trip.created_at %></td>
+      <td><%= @trip.updated_at %></td>
+      <td><%= link_to "View Expenses", "/trips/#{@trip.id}/expenses" %></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Balance Summary</h2>
+
+<table class="mytable">
+  <thead>
+    <tr>
+      <th>Participant</th>
+      <th>Total Spent</th>
+      <th>Total Owed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @trip.users.each do |user| %>
+      <tr>
+        <td><%= user.name %></td>
+        <td>$<%= @total_spent[user].to_f.round(2) %></td>
+        <% owed = @total_owed[user].to_f.round(2) %>
+        <td><%= owed > 0 ? "owes $#{owed}" : owed < 0 ? "is owed $#{owed.abs}" : "settled" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Settlements</h2>
+
+<% if @settlements.empty? %>
+  <p>Everyone is settled up.</p>
+<% else %>
+  <table class="mytable">
+    <thead>
+      <tr>
+        <th>From</th>
+        <th>To</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @settlements.each do |t| %>
+        <tr>
+          <td><%= t[:from].name %></td>
+          <td><%= t[:to].name %></td>
+          <td>$<%= t[:amount] %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

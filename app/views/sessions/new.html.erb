@@ -1,0 +1,20 @@
+<% provide(:title, 'Log In') %>
+<%= stylesheet_link_tag 'users' %>
+
+<%= form_with(url: login_path, html: { class: "form-style" }) do |form| %>
+  <fieldset class="form-fieldset">
+    <legend class="form-legend">Log In</legend>
+
+    <div>
+      <%= label_tag :name, "Username" %>
+      <%= text_field_tag :name, nil, required: true, minlength: 3, maxlength: 30 %>
+    </div>
+
+    <div>
+      <%= label_tag :password, "Password" %>
+      <%= password_field_tag :password, nil, required: true, minlength: 6, maxlength: 20 %>
+    </div>
+
+    <%= submit_tag "Log In" %>
+  </fieldset>
+<% end %>

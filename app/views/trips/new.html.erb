@@ -1,0 +1,41 @@
+<% provide(:title, 'Create Trip') %>
+
+<%= form_with(model: @trip, html: { class: "form-style" }) do |form| %>
+  <fieldset class="form-fieldset">
+    <legend class="form-legend">Create a trip</legend>
+
+    <%= render 'layouts/partials/error_messages', object: @trip %>
+    
+    <div>
+      <%= form.label :name, "Trip name" %>
+      <%= form.text_field :name, required: true, minlength: 5, maxlength: 50,
+            placeholder: "e.g. Spring Break Road Trip" %>
+    </div>
+
+    <div class="date-row">
+      <div>
+        <%= form.label :start_date, "Start date" %>
+        <%= form.date_field :start_date, required: true %>
+      </div>
+      <div>
+        <%= form.label :end_date, "End date" %>
+        <%= form.date_field :end_date, required: true %>
+      </div>
+    </div>
+
+    
+
+    <div>
+      <%= form.label :participant_usernames, "Participants" %>
+      <% if @trip.errors[:participant_usernames].any? %>
+        <p style="color: red;">* <%= @trip.errors[:participant_usernames].join(", ") %></p>
+      <% end %>
+      <%= form.text_area :participant_usernames, rows: 3,
+            placeholder: "Enter usernames, one per line" %>
+      <p class="field-hint">Add participant usernames, one per line.</p>
+    </div>
+
+    <%= form.submit "Create trip" %>
+  </fieldset>
+<% end %>
+

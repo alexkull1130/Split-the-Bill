@@ -1,0 +1,35 @@
+<% provide(:title, 'Add Expense') %>
+<%= stylesheet_link_tag 'trips' %>
+
+<%= link_to "Back to Trip", "/trips/#{@trip.id}" %>
+
+
+<%= form_with(model: [@trip, @expense], html: { class: "form-style" }) do |form| %>
+  <fieldset class="form-fieldset">
+    <legend class="form-legend">Add an expense</legend>
+
+    <%= render 'layouts/partials/error_messages', object: @expense %>
+
+    <div>
+      <%= form.label :description, "Description" %>
+      <%= form.text_field :description, required: true, placeholder: "e.g. Gas station" %>
+    </div>
+
+    <div>
+      <%= form.label :amount, "Amount ($)" %>
+      <%= form.number_field :amount, required: true, min: 0, step: 0.01, placeholder: "0.00" %>
+    </div>
+
+    <div>
+      <%= form.label :date, "Date" %>
+      <%= form.date_field :date, required: true %>
+    </div>
+
+    <div>
+      <%= form.label :user_id, "Paid by" %>
+      <%= form.select :user_id, @trip.users.map { |u| [u.name, u.id] }, prompt: "Select a participant" %>
+    </div>
+
+    <%= form.submit "Add expense" %>
+  </fieldset>
+<% end %>
