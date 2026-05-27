@@ -157,8 +157,3 @@ db/
   migrate/
 ```
 
----
-
-## Authors
-
-Project 6 — Group 6
